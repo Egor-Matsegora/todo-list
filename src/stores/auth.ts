@@ -30,9 +30,6 @@ export const useAuthStore = defineStore('auth', () => {
       const foundUser = usersData.value.find((user: User) => {
         const matchName = data.userName === user.username
         const matchPhone = data.phoneNumber === user.phone
-        console.log(data)
-        console.log(user)
-        console.log(matchName, matchPhone)
 
         return matchName && matchPhone
       })
@@ -60,6 +57,7 @@ export const useAuthStore = defineStore('auth', () => {
     localStorage.removeItem(AUTH_USER_STORAGE_KEY)
     user.value = null
     isAuthenticated.value = false
+    router.replace({ name: 'login' })
   }
 
   function checkAuthOnInit() {

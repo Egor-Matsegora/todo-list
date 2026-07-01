@@ -53,8 +53,15 @@ const props = withDefaults(defineProps<ButtonProps>(), {
   border-radius: var(--radius-md);
   cursor: pointer;
 
-  background-color: var(--color-brand-accent);
-  color: var(--color-text-on-accent);
+  &--primary {
+    background-color: var(--color-brand-accent);
+    color: var(--color-text-on-accent);
+  }
+
+  &--destructive {
+    background-color: var(--color-brand-destructive);
+    color: var(--color-text-on-accent);
+  }
 
   &--loading {
     pointer-events: none;
