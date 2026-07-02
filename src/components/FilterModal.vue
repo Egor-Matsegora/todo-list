@@ -58,7 +58,7 @@ const handleClearForm = () => {
   handleSubmitForm(true)
 }
 
-watchDebounced(title, () => handleSubmitForm())
+watchDebounced(title, () => handleSubmitForm(), { debounce: 300 })
 </script>
 
 <template>

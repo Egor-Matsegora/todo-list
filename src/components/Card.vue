@@ -33,6 +33,10 @@ const props = withDefaults(defineProps<CardProps>(), {
 
   &--fixedWidth {
     width: 447px;
+
+    @include media(mobile) {
+      width: 100%;
+    }
   }
 
   &__Header {
