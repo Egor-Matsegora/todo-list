@@ -31,7 +31,7 @@ const { logout } = authStore
 .DefaultLayout {
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  min-height: 100vh;
   background-color: var(--color-brand-primary);
 
   &__Content {

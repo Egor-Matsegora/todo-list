@@ -1,5 +1,6 @@
-import { getUsersApi } from '@/api/users'
-import { AUTH_USER_STORAGE_KEY, LOGIN_ERROR } from '@/constants'
+import { usersApi } from '@/api/users'
+import { AUTH_USER_STORAGE_KEY } from '@/constants'
+import { ApiErrors } from '@/constants/errors'
 import type { LoginFormValue } from '@/types/login'
 import type { User } from '@/types/user'
 import { defineStore } from 'pinia'
@@ -21,10 +22,10 @@ export const useAuthStore = defineStore('auth', () => {
     error.value = null
 
     try {
-      const { data: usersData, error: fetchError } = await getUsersApi()
+      const { data: usersData, error: fetchError } = await usersApi.getList()
 
       if (fetchError.value || !usersData.value) {
-        throw new Error(LOGIN_ERROR)
+        throw new Error(ApiErrors.LOGIN_ERROR)
       }
 
       const foundUser = usersData.value.find((user: User) => {
@@ -41,12 +42,12 @@ export const useAuthStore = defineStore('auth', () => {
 
         await router.push({ name: 'list' })
       } else {
-        throw new Error(LOGIN_ERROR)
+        throw new Error(ApiErrors.LOGIN_ERROR)
       }
     } catch (err: any) {
       isAuthenticated.value = false
       user.value = null
-      error.value = err.message || LOGIN_ERROR
+      error.value = err.message || ApiErrors.LOGIN_ERROR
       toast.error(error.value)
     } finally {
       loading.value = false
@@ -55,8 +56,7 @@ export const useAuthStore = defineStore('auth', () => {
 
   function logout() {
     localStorage.removeItem(AUTH_USER_STORAGE_KEY)
-    user.value = null
-    isAuthenticated.value = false
+    clearStore()
     router.replace({ name: 'login' })
   }
 
@@ -73,6 +73,13 @@ export const useAuthStore = defineStore('auth', () => {
     } catch (e) {
       console.error(e)
     }
+  }
+
+  function clearStore() {
+    user.value = null
+    isAuthenticated.value = false
+    loading.value = false
+    error.value = null
   }
 
   return {

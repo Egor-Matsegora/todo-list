@@ -23,8 +23,11 @@ const props = defineProps<CardProps>()
   flex-direction: column;
   background-color: var(--color-bg-subtle);
   border-radius: var(--radius-md);
-  width: 447px;
   overflow: hidden;
+
+  &__fixedWidth {
+    width: 447px;
+  }
 
   &__Header {
     display: flex;
@@ -36,6 +39,7 @@ const props = defineProps<CardProps>()
   }
 
   &__Content {
+    flex-grow: 1;
     padding: 15px 25px 30px;
     overflow: auto;
   }

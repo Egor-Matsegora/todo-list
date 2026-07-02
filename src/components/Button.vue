@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import Spinner from './Spinner.vue'
 
+export type ButtonThemes = 'primary' | 'destructive'
+
 export interface ButtonProps {
   text: string
   loading?: boolean
   fullWidth?: boolean
   type?: 'button' | 'submit' | 'reset'
-  theme?: 'primary' | 'destructive'
+  theme?: ButtonThemes
 }
 
 const props = withDefaults(defineProps<ButtonProps>(), {
@@ -25,13 +27,14 @@ const props = withDefaults(defineProps<ButtonProps>(), {
     :type="props.type"
   >
     <Spinner
-      v-if="props.loading"
+      class="Button__Spiner"
+      :class="{ hidden: !props.loading }"
       :diameter="17"
       theme="light"
     />
     <span
-      v-else
       class="Button__Text"
+      :class="{ hidden: props.loading }"
     >
       {{ props.text }}
     </span>
@@ -40,15 +43,13 @@ const props = withDefaults(defineProps<ButtonProps>(), {
 
 <style lang="scss">
 .Button {
+  position: relative;
   display: inline-flex;
   justify-content: center;
   align-items: center;
   height: 41px;
-  max-width: 100%;
   padding: 0 15px;
   font-weight: var(--font-weight-bold);
-  overflow: hidden;
-  text-overflow: ellipsis;
   border: none;
   border-radius: var(--radius-md);
   cursor: pointer;
@@ -77,5 +78,25 @@ const props = withDefaults(defineProps<ButtonProps>(), {
     display: flex;
     width: 100%;
   }
+
+  &__Text {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__Spiner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-top: -8px;
+    margin-left: -8px;
+  }
+}
+
+.hidden {
+  visibility: hidden;
 }
 </style>
