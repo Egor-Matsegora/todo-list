@@ -1,11 +1,11 @@
 <script lang="ts" setup>
 import Button from '@/components/Button.vue'
-import Card from '@/components/Card.vue'
+import CreateTodoModal from '@/components/CreateTodoModal.vue'
 import Spinner from '@/components/Spinner.vue'
 import TodoCard from '@/components/TodoCard.vue'
 import { useFavorite } from '@/composables/favorite'
 import { useTodosStore } from '@/stores/todos'
-import type { Todo, TodosListParams, UpdateTodoRequest } from '@/types/todo'
+import type { CreateTodoRequest, Todo, TodosListParams, UpdateTodoRequest } from '@/types/todo'
 import { storeToRefs } from 'pinia'
 import { onUnmounted, ref, watch } from 'vue'
 
@@ -22,6 +22,12 @@ const handleCompleteItem = (item: Todo) => {
   const { completed, id } = item
 
   update({ id, completed })
+}
+
+const handleCreate = async (data: CreateTodoRequest) => {
+  const user = await create(data)
+
+  if (user) isCreationOpen.value = false
 }
 
 initFavoritesFromLocalStorage()
@@ -72,6 +78,12 @@ onUnmounted(() => clearState())
       </div>
     </div>
   </div>
+  <CreateTodoModal
+    :is-open="isCreationOpen"
+    @close="isCreationOpen = false"
+    :loading="createLoading"
+    @create="handleCreate($event)"
+  />
 </template>
 
 <style lang="scss" scoped>

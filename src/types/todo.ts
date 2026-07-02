@@ -8,6 +8,7 @@ export interface Todo {
 export interface CreateTodoRequest {
   title: string
   userId: number
+  completed: boolean
 }
 
 export interface UpdateTodoRequest {

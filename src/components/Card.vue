@@ -1,13 +1,19 @@
 <script setup lang="ts">
 export interface CardProps {
   title: string
+  fixedWidth?: boolean
 }
 
-const props = defineProps<CardProps>()
+const props = withDefaults(defineProps<CardProps>(), {
+  fixedWidth: true,
+})
 </script>
 
 <template>
-  <div class="Card">
+  <div
+    class="Card"
+    :class="{ 'Card--fixedWidth': props.fixedWidth }"
+  >
     <div class="Card__Header">
       {{ props.title }}
     </div>
@@ -25,7 +31,7 @@ const props = defineProps<CardProps>()
   border-radius: var(--radius-md);
   overflow: hidden;
 
-  &__fixedWidth {
+  &--fixedWidth {
     width: 447px;
   }
 

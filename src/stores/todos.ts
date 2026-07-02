@@ -46,11 +46,14 @@ export const useTodosStore = defineStore('todos', () => {
         throw new Error(ApiErrors.DEFAULT_ERROR)
       }
 
-      list.value.push(data.value)
+      list.value = [data.value, ...list.value]
+
+      return data.value
     } catch (e: any) {
       error.value = e.message || ApiErrors.DEFAULT_ERROR
 
       toast.error(error.value)
+      return null
     } finally {
       createLoading.value = false
     }
@@ -61,14 +64,14 @@ export const useTodosStore = defineStore('todos', () => {
     error.value = null
 
     try {
-      const { data, error } = await todosApi.update(requestData)
+      const { error } = await todosApi.update(requestData)
 
       if (error.value) {
         throw new Error(ApiErrors.DEFAULT_ERROR)
       }
 
       list.value = list.value.map((item) =>
-        item.id === data.value.id ? { ...data.value, completed: !data.value.completed } : item,
+        item.id === requestData.id ? { ...item, completed: !requestData.completed } : item,
       )
     } catch (e: any) {
       error.value = e.message || ApiErrors.DEFAULT_ERROR

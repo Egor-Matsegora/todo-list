@@ -36,13 +36,13 @@ const handleClose = () => {
   <Teleport to="body">
     <dialog
       ref="modal"
-      class="BaseModal"
+      class="Modal"
       @cancel.prevent="handleClose"
     >
-      <div class="BaseModal__Wrapper">
-        <header class="BaseModal__Header">
+      <div class="Modal__Wrapper">
+        <header class="Modal__Header">
           <h3
-            class="BaseModal__Title"
+            class="Modal__Title"
             v-if="title"
           >
             {{ title }}
@@ -50,7 +50,7 @@ const handleClose = () => {
 
           <button
             type="button"
-            class="BaseModal__CloseBtn"
+            class="Modal__CloseBtn"
             @click="handleClose"
             aria-label="Close modal"
           >
@@ -58,7 +58,7 @@ const handleClose = () => {
           </button>
         </header>
 
-        <div class="BaseModal__Content">
+        <div class="Modal__Content">
           <slot />
         </div>
       </div>
@@ -67,7 +67,7 @@ const handleClose = () => {
 </template>
 
 <style lang="scss">
-.BaseModal {
+.Modal {
   border: none;
   padding: 0;
   border-radius: var(--radius-md);
@@ -87,6 +87,7 @@ const handleClose = () => {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    background-color: var(--color-bg-subtle);
   }
 
   &__Header {

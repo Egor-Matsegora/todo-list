@@ -25,6 +25,7 @@ const favoriteText = computed<string>(() => (props.inFavorite ? 'In favorite' : 
     class="TodoCard"
     :key="props.item.id"
     :title="props.item.title"
+    :fixed-width="false"
   >
     <div class="TodoCard__Content">
       <Button
