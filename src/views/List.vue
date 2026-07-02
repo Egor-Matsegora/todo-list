@@ -1,22 +1,37 @@
 <script lang="ts" setup>
 import Button from '@/components/Button.vue'
 import CreateTodoModal from '@/components/CreateTodoModal.vue'
+import FilterModal from '@/components/FilterModal.vue'
 import Spinner from '@/components/Spinner.vue'
 import TodoCard from '@/components/TodoCard.vue'
 import { useFavorite } from '@/composables/favorite'
+import type { FilterFormValues } from '@/composables/filterForm'
+import { useFilterQuery } from '@/composables/filterQuery'
+import { useTodoFilter } from '@/composables/todoFilter'
 import { useTodosStore } from '@/stores/todos'
 import type { CreateTodoRequest, Todo, TodosListParams, UpdateTodoRequest } from '@/types/todo'
 import { storeToRefs } from 'pinia'
-import { onUnmounted, ref, watch } from 'vue'
+import { computed, onUnmounted, ref } from 'vue'
 
 const todosStore = useTodosStore()
-const { list, loading, createLoading, updatingItem } = storeToRefs(todosStore)
+const { list, loading, createLoading, updatingItem, userIds } = storeToRefs(todosStore)
 const { getList, create, update, clearState } = todosStore
 const { isInFavorite, toggleFavorite, initFavoritesFromLocalStorage } = useFavorite()
+const { filters, setFilters } = useFilterQuery()
 
-const params = ref<TodosListParams>({})
+const { filteredList } = useTodoFilter({ list, filters, getList, isInFavorite })
+
 const isFilterOpen = ref<boolean>(false)
 const isCreationOpen = ref<boolean>(false)
+
+const userOptions = computed(() =>
+  [...userIds.value]
+    .sort((a, b) => a - b)
+    .map((value) => ({
+      value,
+      label: String(value),
+    })),
+)
 
 const handleCompleteItem = (item: Todo) => {
   const { completed, id } = item
@@ -30,9 +45,11 @@ const handleCreate = async (data: CreateTodoRequest) => {
   if (user) isCreationOpen.value = false
 }
 
-initFavoritesFromLocalStorage()
+const handleFilter = async (data: FilterFormValues) => {
+  await setFilters(data)
+}
 
-watch(params, (newValue) => getList(newValue), { immediate: true })
+initFavoritesFromLocalStorage()
 
 onUnmounted(() => clearState())
 </script>
@@ -67,7 +84,7 @@ onUnmounted(() => clearState())
         class="List__Grid"
       >
         <TodoCard
-          v-for="item in list"
+          v-for="item in filteredList"
           :key="item.id"
           :item="item"
           :in-favorite="isInFavorite(item.id)"
@@ -80,9 +97,16 @@ onUnmounted(() => clearState())
   </div>
   <CreateTodoModal
     :is-open="isCreationOpen"
-    @close="isCreationOpen = false"
     :loading="createLoading"
+    @close="isCreationOpen = false"
     @create="handleCreate($event)"
+  />
+  <FilterModal
+    :is-open="isFilterOpen"
+    :loading="loading"
+    :user-options="userOptions"
+    @close="isFilterOpen = false"
+    @filter="handleFilter"
   />
 </template>
 

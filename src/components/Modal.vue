@@ -12,6 +12,14 @@ const emit = defineEmits(['close'])
 
 const dialogRef = useTemplateRef<HTMLDialogElement>('modal')
 
+const handleBackdropClick = (event: MouseEvent) => {
+  if (event.target === dialogRef.value) {
+    handleClose()
+  }
+}
+
+const handleClose = () => emit('close')
+
 watch(
   () => props.isOpen,
   (newValue) => {
@@ -26,10 +34,6 @@ watch(
   },
   { immediate: true },
 )
-
-const handleClose = () => {
-  emit('close')
-}
 </script>
 
 <template>
@@ -38,6 +42,7 @@ const handleClose = () => {
       ref="modal"
       class="Modal"
       @cancel.prevent="handleClose"
+      @click="handleBackdropClick"
     >
       <div class="Modal__Wrapper">
         <header class="Modal__Header">

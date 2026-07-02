@@ -2,15 +2,20 @@ import { todosApi } from '@/api/todos'
 import { ApiErrors } from '@/constants/errors'
 import type { CreateTodoRequest, Todo, TodosListParams, UpdateTodoRequest } from '@/types/todo'
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useToast } from 'vue-toastification'
 
 export const useTodosStore = defineStore('todos', () => {
   const list = ref<Todo[]>([])
+  const filteredList = ref<Todo[]>([])
   const loading = ref<boolean>(false)
   const createLoading = ref<boolean>(false)
   const updatingItem = ref<number | null>(null)
   const error = ref<string | null>(null)
+
+  const userIds = computed<number[]>(() => {
+    return [...new Set(list.value.map((todo) => todo.userId))]
+  })
 
   const toast = useToast()
 
@@ -92,10 +97,12 @@ export const useTodosStore = defineStore('todos', () => {
 
   return {
     list,
+    filteredList,
     loading,
     createLoading,
     updatingItem,
     error,
+    userIds,
     getList,
     create,
     update,

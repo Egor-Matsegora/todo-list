@@ -19,5 +19,4 @@ export interface UpdateTodoRequest {
 export interface TodosListParams {
   completed?: boolean
   'userId[]'?: number[]
-  title?: string
 }
