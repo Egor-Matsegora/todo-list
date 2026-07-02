@@ -2,7 +2,7 @@
 import Button from '@/components/Button.vue'
 import Card from '@/components/Card.vue'
 import Input from '@/components/Input.vue'
-import { useLoginForm } from '@/composables/loginForm'
+import { useLoginForm } from '@/composables/useLoginForm'
 import { useAuthStore } from '@/stores/auth'
 import type { LoginFormValue } from '@/types/login'
 import { storeToRefs } from 'pinia'

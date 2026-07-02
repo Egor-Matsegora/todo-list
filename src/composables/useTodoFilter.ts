@@ -1,7 +1,7 @@
 import { computed, watch, type Ref } from 'vue'
 
-import { TodoStatus } from '@/composables/filterForm'
-import type { FilterFormValues } from '@/composables/filterForm'
+import { TodoStatus } from '@/composables/useFilterForm'
+import type { FilterFormValues } from '@/composables/useFilterForm'
 import type { Todo, TodosListParams } from '@/types/todo'
 
 interface UseTodoFilterOptions {

@@ -6,9 +6,9 @@ import Input from './Input.vue'
 import Select from './Select.vue'
 import Button from './Button.vue'
 
-import { TodoStatus, useFilterForm, type FilterFormValues } from '@/composables/filterForm'
+import { TodoStatus, useFilterForm, type FilterFormValues } from '@/composables/useFilterForm.ts'
 import { watchDebounced } from '@vueuse/core'
-import { useFilterQuery } from '@/composables/filterQuery.ts'
+import { useFilterQuery } from '@/composables/useFilterQuery.ts'
 
 export interface FilterModalProps {
   isOpen: boolean

@@ -1,7 +1,7 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { TodoStatus, type FilterFormValues } from '@/composables/filterForm'
+import { TodoStatus, type FilterFormValues } from '@/composables/useFilterForm'
 
 export function useFilterQuery() {
   const router = useRouter()
